@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fiche – Mouvement</title>
+  <title>Fiche – Mouvement</title> <!--titre du site-->
+  <!--liens-->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -11,10 +12,10 @@
 </head>
 <body>
 
-  <nav class="menu">
+  <nav class="menu"> <!--caractéristiques du menu = haut de page-->
     <a href="index.html" class="logo">Mouvement</a>
     <div class="liens">
-      <a href="index.html#choregraphes">← Tous les chorégraphes</a>
+      <a href="index.html#choregraphes">← Tous les chorégraphes</a> <!--lien renvoie page principal avec la 6 chorégraphes-->
     </div>
   </nav>
 
@@ -23,7 +24,7 @@
     <h1 id="nom"></h1>
     <p class="sous-titre" id="accroche"></p>
   </header>
-
+<!--fiches rubriques-->
   <main class="fiche">
     <section class="bloc-fiche">
       <h2>Biographie</h2>
@@ -55,6 +56,7 @@
 
   <script>
     const choregraphes = {
+      <!--chorégraphe page-->
 
       bausch: {
         nom: "Pina Bausch",
@@ -80,6 +82,7 @@
         ]
       },
 
+      <!--chorégraphe page-->
       cunningham: {
         nom: "Merce Cunningham",
         infos: "États-Unis · 1919 – 2009",
@@ -95,7 +98,7 @@
           ["Beach Birds", "1991", "Une pièce inspirée du comportement des oiseaux de mer."],
           ["Biped", "1999", "Des figures numériques créées par capture de mouvement dialoguent avec les danseurs."]
         ],
-        reperes: [
+        reperes: [ <!--date importantes-->
           ["1919", "Naissance à Centralia"],
           ["1939", "Entre dans la compagnie de Martha Graham"],
           ["1953", "Fonde sa propre compagnie"],
@@ -105,6 +108,7 @@
         ]
       },
 
+      <!--chorégraphe page-->
       forsythe: {
         nom: "William Forsythe",
         infos: "États-Unis · né en 1949",
@@ -129,6 +133,7 @@
         ]
       },
 
+      <!--chorégraphe page-->
       dekeersmaeker: {
         nom: "Anne Teresa De Keersmaeker",
         infos: "Belgique · née en 1960",
@@ -151,6 +156,7 @@
         ]
       },
 
+      <!--chorégraphe page-->
       naharin: {
         nom: "Ohad Naharin",
         infos: "Israël · né en 1952",
@@ -174,6 +180,7 @@
         ]
       },
 
+      <!--chorégraphe page-->
       pite: {
         nom: "Crystal Pite",
         infos: "Canada · née en 1970",
@@ -200,39 +207,48 @@
 
     };
 
-    // On lit l'identifiant dans l'adresse : choregraphe.html?id=bausch
+    <!--on lit identifiant dans adresse-->
+
     const id = new URLSearchParams(window.location.search).get("id");
     const c = choregraphes[id];
 
     if (!c) {
       window.location.href = "index.html#choregraphes";
-    } else {
+    } else { 
+      <!--titre du site-->
       document.title = c.nom + " – Mouvement";
+
+      <!--remplit les zones de textes de la page-->
       document.getElementById("nom").textContent = c.nom;
       document.getElementById("infos").textContent = c.infos;
       document.getElementById("accroche").textContent = c.accroche;
       document.getElementById("approche").textContent = c.approche;
 
+      <!--biographie paragraphe-->
       document.getElementById("bio").innerHTML =
         c.bio.map(p => `<p>${p}</p>`).join("");
 
+        <!--liste oeuvres-->
       document.getElementById("oeuvres").innerHTML =
         c.oeuvres.map(o => `<li><span class="annee">${o[1]}</span><strong>${o[0]}</strong>${o[2]}</li>`).join("");
 
+        <!--repères chronologique liste-->
       document.getElementById("reperes").innerHTML =
         c.reperes.map(r => `<li><b>${r[0]}</b>${r[1]}</li>`).join("");
 
-      // Liens vers le chorégraphe précédent et suivant
+      <!--Liens vers le chorégraphe précédent et suivant-->
       const ids = Object.keys(choregraphes);
-      const i = ids.indexOf(id);
+      const i = ids.indexOf(id); <!--position du chorégraphe dans la liste -->
       const prev = ids[(i + ids.length - 1) % ids.length];
       const next = ids[(i + 1) % ids.length];
 
+      <!--liens de navigation avec nom du chorégraphe voisin-->
       document.getElementById("navigation").innerHTML =
         `<a href="choregraphe.html?id=${prev}">← ${choregraphes[prev].nom}</a>` +
         `<a href="choregraphe.html?id=${next}">${choregraphes[next].nom} →</a>`;
     }
   </script>
+  <!--prend en compte le fichier animation pluie de danseurs-->
   <script src="danseurs.js"></script>
 </body>
 </html>

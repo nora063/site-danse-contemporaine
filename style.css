@@ -79,7 +79,7 @@ body {
   width: 100%;
   height: 100%;
 }
-/*animation du ruban*/
+/*caractéristiques du ruban*/
 .ruban path {
   fill: none;
   stroke: var(--rouille);
@@ -90,12 +90,12 @@ body {
   opacity: 0.55;
   animation: trace 4s ease-out forwards; /*durée de l'animation*/
 }
-
+/*animation ruban*/
 .ruban path:nth-child(2) { animation-delay: 0.4s; opacity: 0.4; }
 .ruban path:nth-child(3) { animation-delay: 0.8s; opacity: 0.25; }
 
 @keyframes trace { to { stroke-dashoffset: 0; } }
-/*sert a avoir les cases pour chaque chorégraphes*/
+/*sert a avoir les cases pour chaque chorégraphes au milieu de page*/
 .hero > :not(.ruban) { position: relative; animation: apparition 1s ease both; }
 .hero h1 { animation-delay: 0.15s; }
 .hero .sous-titre { animation-delay: 0.3s; }
@@ -147,7 +147,7 @@ body {
   border-radius: 999px;
   transition: background 0.25s, transform 0.25s; /*changement en douceur*/
 }
-
+/*bouton retour*/
 .bouton:hover { background: var(--rouille); transform: translateY(-3px); }
 
 /* ---------- Bandeau défilant avec nom des chorégraphes---------- */
@@ -158,7 +158,7 @@ body {
   background: var(--brun);
   color: var(--sable);
 }
-/*défiler des noms alignés*/
+/*défilé des noms alignés*/
 .defile {
   display: flex;
   width: max-content;
@@ -172,7 +172,7 @@ body {
   font-size: 1.5rem;
   white-space: nowrap;
 }
-
+/*bouton défilement de la suite*/
 .defile span::after { content: "✦"; margin-left: 4rem; color: var(--rouille); font-style: normal; } /*ajoute une étoile entre les noms pour les séparer*/
 
 @keyframes defile { to { transform: translateX(-50%); } } /*définition de l'animation = fait glisser*/
@@ -199,7 +199,7 @@ body {
 
 /* ---------- Cartes : les 6 petites rubriques dans la page d'accueil ---------- */
 
-.grille { /* le grille place les cartes en colonnes selon la taille de l'écran*/
+.grille { /* la grille place les cartes en colonnes selon la taille de l'écran*/
   display: grid; /*le plus de colonnes possible visible*/
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1.5rem; /*espace entre les cartes*/
@@ -374,7 +374,7 @@ footer .logo { margin-bottom: 0.3rem; } /*caractéristique du texte*/
   font-weight: 600;
   font-size: 1.4rem;
 }
-/*caractéristiques années*/
+/*caractéristiques des années*/
 .oeuvres .annee {
   font-size: 0.85rem;
   font-weight: 500;
@@ -382,7 +382,7 @@ footer .logo { margin-bottom: 0.3rem; } /*caractéristique du texte*/
   color: var(--rouille);
 }
 /*rubrique repères chronologiques*/
-/*liste des rèperes comme une frise, une ligne à gauche*/
+/*liste des rèperes comme une frise chronologique, une ligne à gauche*/
 .reperes {
   list-style: none;
   margin-left: 0.5rem;
@@ -465,8 +465,9 @@ footer .logo { margin-bottom: 0.3rem; } /*caractéristique du texte*/
   animation-delay: var(--decalage);
 }
 
-@keyframes chute {
-  0%   { transform: translate(0, 0); opacity: 0; }
+@keyframes chute { /*chute des danseurs*/
+  /*appartion des danseurs petit à petit*/
+  0%   { transform: translate(0, 0); opacity: 0; } 
   10%  { opacity: var(--opacite); }
   90%  { opacity: var(--opacite); }
   100% { transform: translate(var(--derive), calc(100vh + 200px)); opacity: 0; }
